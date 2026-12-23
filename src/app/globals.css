@@ -34,6 +34,12 @@ main {
   padding: 2.5rem 1.25rem 4rem;
 }
 
+.site-footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+}
+
 .masthead {
   display: flex;
   justify-content: space-between;
@@ -277,6 +283,10 @@ footer {
     padding: 1rem 1rem 3rem;
   }
 
+  .site-footer {
+    padding-inline: 1rem;
+  }
+
   .masthead h1 {
     font-size: 1.55rem;
   }
@@ -453,6 +463,33 @@ code {
 
 .blog-post .lead {
   font-size: 1.1rem;
+}
+
+.why li {
+  margin: 0.6rem 0;
+}
+
+.why-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+}
+
+.why-actions a {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--paper-dark);
+  border: 1px solid var(--rule);
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.why-strip {
+  padding: 1rem 0;
+}
+
+.why-strip p {
+  margin: 0;
 }
 
 .verify-results {

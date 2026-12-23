@@ -5,6 +5,7 @@ import { ALL_CORE_ENTRANTS, ensureAttested, ensureDailyJob, ensureNostrPublished
 import { openDueTimelocks, dueTimelockCount } from "./guess-timelock.ts";
 import { retryNostrIn } from "./nostr.ts";
 import { dispatchPushSafely, untilReminderWindow } from "./push.ts";
+import { loadSettlementWaits, nextSettlementRetryIn } from "./settlement-wait.ts";
 import { defaultDataDir } from "./store.ts";
 
 const RETRY_MS = 60_000;
@@ -23,6 +24,8 @@ export function startScheduler() {
       const { predictions } = await ensureDailyJob(now, ALL_CORE_ENTRANTS);
       const published = publishedCoreEntrants(predictions, currentPredictionWindow(now).id);
       if (published.length < ALL_CORE_ENTRANTS.length) delay = MISSING_ENTRANT_RETRY_MS;
+      const quorumRetryIn = nextSettlementRetryIn(await loadSettlementWaits(defaultDataDir()), new Date());
+      if (quorumRetryIn != null) delay = Math.min(delay, quorumRetryIn);
     } catch (error) {
       delay = RETRY_MS;
       console.error("daily prediction job failed", error);

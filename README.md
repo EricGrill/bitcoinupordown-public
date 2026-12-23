@@ -6,6 +6,7 @@ Shows whether Bitcoin is up or down, publishes that as an API, and records four 
 
 - Homepage: spot price, up/down for the last 24 hours, week, month, and year, today's four calls with probabilities, a challenge headline from the saved 1-day backtest, live scores, and a separate backtest. Proof hashes, Nostr details, and public commitments live on `/proof`.
 - `/since` and `/since/YYYY-MM-DD`: whether Bitcoin is up or down since a date's Coinbase daily UTC close, with a shareable URL for each date.
+- `/why`: why the site exists and what "on record" means.
 - `/blog`, `/blog/<slug>`, `/blog/feed.xml`, and `/sitemap.xml` — Markdown posts in `src/content/blog`. Drafts stay unpublished.
 - `/leaderboard` and `GET /api/algorithms` — every versioned algorithm's live scores by horizon, sample size, and gap to always-up.
 - Share cards: dated 1200×630 Open Graph images for the homepage call, `/profile/<pubkey>` and `/since/<date>`.

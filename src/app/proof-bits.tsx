@@ -101,8 +101,9 @@ export function TimestampLimits() {
         </li>
         <li>
           From December 23, 2026, prices are the median of Coinbase, Bitstamp, Bitfinex, Kraken and Gemini. An exchange
-          with no price is left out. With fewer than three, the call or result waits. Earlier calls are scored on
-          Coinbase, the rule they were made under.
+          with no price is left out. With fewer than three, the call or result waits and retries every 5 minutes. After
+          6 hours, the site publishes the stall and <a href="/api/health">/api/health</a> turns red. Retries continue,
+          and one exchange never decides. Earlier calls are scored on Coinbase, the rule they were made under.
         </li>
       </ul>
     </section>

@@ -22,6 +22,9 @@ export const SETTLEMENT_RULE = {
   price: "Each exchange's last BTC-USD price at or before the minute, no more than 15 minutes old.",
   missingExchange:
     "Drop any exchange without such a price. If fewer than three remain, wait and retry. One exchange never decides.",
+  retry: "Retry every 5 minutes for the same 9:00 AM target minute.",
+  deadline:
+    "After 6 hours, publish the stall and turn /api/health red. Keep retrying every 5 minutes. Never fall back silently to one exchange.",
   evenCount: "With an even number of exchanges, use the average of the two middle prices.",
   earlierCalls: "Calls made before the start date are scored with the Coinbase price, as announced when they were made.",
 } as const;
