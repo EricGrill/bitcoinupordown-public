@@ -1,0 +1,99 @@
+# Pages CMS configuration. PostForge reads the posts collection to build
+# Markdown skeletons, so keep the shared blog-seo-kit field block first.
+media:
+  input: public/blog/images
+  output: /blog/images
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "30–60 characters, shown as the headline in Google results. 70 at most."
+        options:
+          maxlength: 70
+
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: "110–160 characters, shown in Google results under the title. 170 at most."
+        options:
+          maxlength: 170
+
+      - name: date
+        label: Published
+        type: date
+        required: true
+        description: "Date the post was first published (YYYY-MM-DD). Do not change it on later edits."
+        options:
+          format: yyyy-MM-dd
+
+      - name: updated
+        label: Last updated
+        type: date
+        default: ""
+        description: "Optional. Date of the last real content change (YYYY-MM-DD). Leave empty for typo fixes."
+        options:
+          format: yyyy-MM-dd
+
+      - name: author
+        label: Author
+        type: string
+        required: true
+        description: "Author's full name, as shown on the post."
+
+      - name: tags
+        label: Tags
+        type: string
+        required: true
+        description: "1–5 tags, one per entry."
+        list:
+          min: 1
+          max: 5
+
+      - name: image
+        label: Cover image
+        type: image
+        required: true
+        description: "Cover image, also used when the post is shared. Wide (1200×630 or larger)."
+
+      - name: imageAlt
+        label: Cover image alt text
+        type: string
+        required: true
+        description: "Describe what the cover image shows, for screen readers and image search. Required."
+
+      - name: canonical
+        label: Canonical URL
+        type: string
+        description: "Optional. Full https:// URL of the original when this post was first published elsewhere. Leave empty otherwise."
+        pattern:
+          regex: '^https?://\S+$'
+          message: "Must be a full http:// or https:// URL."
+
+      - name: draft
+        label: Draft
+        type: boolean
+        description: "On: the post is not published. Off (or empty): published."
+
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown

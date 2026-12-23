@@ -1,0 +1,8 @@
+import { nostrPostResponse } from "@/lib/nostr-download";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(_request: Request, context: { params: Promise<{ date: string }> }) {
+  const { date } = await context.params;
+  return nostrPostResponse(date, "settlements");
+}

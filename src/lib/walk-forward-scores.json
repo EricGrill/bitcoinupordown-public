@@ -1,0 +1,450 @@
+{
+  "start": "2016-04-18",
+  "end": "2026-12-20",
+  "scores": {
+    "always-up@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 3898,
+        "hits": 2030,
+        "misses": 1868,
+        "hitRate": 0.5207798871216008,
+        "brier": 0.47922011287839916,
+        "baseline": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "algorithm": "always-up@1",
+        "alwaysUp": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "gapToAlwaysUp": 0
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 3892,
+        "hits": 2079,
+        "misses": 1813,
+        "hitRate": 0.5341726618705036,
+        "brier": 0.4658273381294964,
+        "baseline": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "algorithm": "always-up@1",
+        "alwaysUp": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "gapToAlwaysUp": 0
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 3869,
+        "hits": 2176,
+        "misses": 1693,
+        "hitRate": 0.5624192297751357,
+        "brier": 0.4375807702248643,
+        "baseline": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "algorithm": "always-up@1",
+        "alwaysUp": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "gapToAlwaysUp": 0
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 3534,
+        "hits": 2396,
+        "misses": 1138,
+        "hitRate": 0.677985285795133,
+        "brier": 0.322014714204867,
+        "baseline": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "algorithm": "always-up@1",
+        "alwaysUp": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "gapToAlwaysUp": 0
+      }
+    },
+    "momentum@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 3898,
+        "hits": 1844,
+        "misses": 2054,
+        "hitRate": 0.4730631092868138,
+        "brier": 0.2829129839297596,
+        "baseline": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "algorithm": "momentum-24h",
+        "alwaysUp": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "gapToAlwaysUp": -0.04771677783478706
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 3892,
+        "hits": 1931,
+        "misses": 1961,
+        "hitRate": 0.4961459403905447,
+        "brier": 0.33146318990761225,
+        "baseline": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "algorithm": "momentum-7d",
+        "alwaysUp": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "gapToAlwaysUp": -0.03802672147995889
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 3869,
+        "hits": 2035,
+        "misses": 1834,
+        "hitRate": 0.5259757043163609,
+        "brier": 0.3752834467917773,
+        "baseline": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "algorithm": "momentum-30d",
+        "alwaysUp": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "gapToAlwaysUp": -0.03644352545877483
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 3534,
+        "hits": 1937,
+        "misses": 1597,
+        "hitRate": 0.5481041312959819,
+        "brier": 0.41109294204117397,
+        "baseline": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "algorithm": "momentum-365d",
+        "alwaysUp": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "gapToAlwaysUp": -0.12988115449915105
+      }
+    },
+    "realized-vol@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 3898,
+        "hits": 1844,
+        "misses": 2054,
+        "hitRate": 0.4730631092868138,
+        "brier": 0.3304363093038693,
+        "baseline": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "algorithm": "realized-vol@1",
+        "alwaysUp": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "gapToAlwaysUp": -0.04771677783478706
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 3892,
+        "hits": 1931,
+        "misses": 1961,
+        "hitRate": 0.4961459403905447,
+        "brier": 0.32117053139701546,
+        "baseline": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "algorithm": "realized-vol@1",
+        "alwaysUp": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "gapToAlwaysUp": -0.03802672147995889
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 3869,
+        "hits": 2035,
+        "misses": 1834,
+        "hitRate": 0.5259757043163609,
+        "brier": 0.3205806732666103,
+        "baseline": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "algorithm": "realized-vol@1",
+        "alwaysUp": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "gapToAlwaysUp": -0.03644352545877483
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 3534,
+        "hits": 1937,
+        "misses": 1597,
+        "hitRate": 0.5481041312959819,
+        "brier": 0.3745825048516793,
+        "baseline": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "algorithm": "realized-vol@1",
+        "alwaysUp": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "gapToAlwaysUp": -0.12988115449915105
+      }
+    },
+    "logit-returns@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 3898,
+        "hits": 2030,
+        "misses": 1868,
+        "hitRate": 0.5207798871216008,
+        "brier": 0.24930414316393693,
+        "baseline": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "algorithm": "logit-returns@1",
+        "alwaysUp": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "gapToAlwaysUp": 0
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 3892,
+        "hits": 2079,
+        "misses": 1813,
+        "hitRate": 0.5341726618705036,
+        "brier": 0.24851704148967538,
+        "baseline": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "algorithm": "logit-returns@1",
+        "alwaysUp": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "gapToAlwaysUp": 0
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 3869,
+        "hits": 2176,
+        "misses": 1693,
+        "hitRate": 0.5624192297751357,
+        "brier": 0.24620229660778994,
+        "baseline": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "algorithm": "logit-returns@1",
+        "alwaysUp": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "gapToAlwaysUp": 0
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 3534,
+        "hits": 2396,
+        "misses": 1138,
+        "hitRate": 0.677985285795133,
+        "brier": 0.22876384494543162,
+        "baseline": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "algorithm": "logit-returns@1",
+        "alwaysUp": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "gapToAlwaysUp": 0
+      }
+    },
+    "blend@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 3898,
+        "hits": 1970,
+        "misses": 1928,
+        "hitRate": 0.5053873781426372,
+        "brier": 0.2727658578677944,
+        "baseline": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "algorithm": "blend@1",
+        "alwaysUp": {
+          "hitRate": 0.5207798871216008,
+          "brier": 0.47922011287839916
+        },
+        "gapToAlwaysUp": -0.015392508978963604
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 3892,
+        "hits": 2057,
+        "misses": 1835,
+        "hitRate": 0.5285200411099692,
+        "brier": 0.27327969256991935,
+        "baseline": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "algorithm": "blend@1",
+        "alwaysUp": {
+          "hitRate": 0.5341726618705036,
+          "brier": 0.4658273381294964
+        },
+        "gapToAlwaysUp": -0.00565262076053441
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 3869,
+        "hits": 2074,
+        "misses": 1795,
+        "hitRate": 0.5360558283794262,
+        "brier": 0.27104965440904993,
+        "baseline": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "algorithm": "blend@1",
+        "alwaysUp": {
+          "hitRate": 0.5624192297751357,
+          "brier": 0.4375807702248643
+        },
+        "gapToAlwaysUp": -0.026363401395709474
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 3534,
+        "hits": 1991,
+        "misses": 1543,
+        "hitRate": 0.5633842671194115,
+        "brier": 0.26237046759725113,
+        "baseline": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "algorithm": "blend@1",
+        "alwaysUp": {
+          "hitRate": 0.677985285795133,
+          "brier": 0.322014714204867
+        },
+        "gapToAlwaysUp": -0.11460101867572148
+      }
+    },
+    "options-implied@1": {
+      "1d": {
+        "source": "backtest",
+        "settled": 2096,
+        "hits": 1060,
+        "misses": 1036,
+        "hitRate": 0.5057251908396947,
+        "brier": 0.2499817054807458,
+        "baseline": {
+          "hitRate": 0.49427480916030536,
+          "brier": 0.5057251908396947
+        },
+        "algorithm": "options-implied@1",
+        "alwaysUp": {
+          "hitRate": 0.49427480916030536,
+          "brier": 0.5057251908396947
+        },
+        "gapToAlwaysUp": 0.011450381679389332
+      },
+      "7d": {
+        "source": "backtest",
+        "settled": 2090,
+        "hits": 1048,
+        "misses": 1042,
+        "hitRate": 0.5014354066985646,
+        "brier": 0.25019731473112455,
+        "baseline": {
+          "hitRate": 0.49856459330143543,
+          "brier": 0.5014354066985646
+        },
+        "algorithm": "options-implied@1",
+        "alwaysUp": {
+          "hitRate": 0.49856459330143543,
+          "brier": 0.5014354066985646
+        },
+        "gapToAlwaysUp": 0.002870813397129135
+      },
+      "30d": {
+        "source": "backtest",
+        "settled": 2067,
+        "hits": 1021,
+        "misses": 1046,
+        "hitRate": 0.49395258829221095,
+        "brier": 0.25064617546168433,
+        "baseline": {
+          "hitRate": 0.5060474117077891,
+          "brier": 0.49395258829221095
+        },
+        "algorithm": "options-implied@1",
+        "alwaysUp": {
+          "hitRate": 0.5060474117077891,
+          "brier": 0.49395258829221095
+        },
+        "gapToAlwaysUp": -0.01209482341557816
+      },
+      "365d": {
+        "source": "backtest",
+        "settled": 1732,
+        "hits": 840,
+        "misses": 892,
+        "hitRate": 0.48498845265588914,
+        "brier": 0.261394973875962,
+        "baseline": {
+          "hitRate": 0.5150115473441108,
+          "brier": 0.48498845265588914
+        },
+        "algorithm": "options-implied@1",
+        "alwaysUp": {
+          "hitRate": 0.5150115473441108,
+          "brier": 0.48498845265588914
+        },
+        "gapToAlwaysUp": -0.030023094688221674
+      }
+    }
+  }
+}

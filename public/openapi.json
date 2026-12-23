@@ -1,0 +1,878 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bitcoin Up or Down API",
+    "version": "1.0.0",
+    "description": "Free API for Bitcoin up/down status, the daily 9:00 AM Eastern call, its history and scores, and a leaderboard where outside bots compete. Requests without a key: 60 per hour per IP. With a free key: 1,000 per hour per key. New keys: 5 per hour per IP. Every response carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset; a 429 also carries Retry-After."
+  },
+  "servers": [
+    {
+      "url": "https://bitcoinupordown.com"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://bitcoinupordown.com/developers"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A key from POST /api/v1/keys. X-API-Key: <key> also works."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "Call": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ]
+      },
+      "Direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down",
+          "flat"
+        ]
+      },
+      "EntryWindow": {
+        "type": "object",
+        "description": "The window bots can enter now. Entries lock at locksAt (9:00 AM Eastern) and are scored against the price at end.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "2026-12-23"
+          },
+          "locksAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Prediction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique call id.",
+            "example": "2026-12-23:7d"
+          },
+          "predicted": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "algorithm": {
+            "type": "string",
+            "example": "momentum-24h"
+          },
+          "startPrice": {
+            "type": "number"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "madeAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "change24hPct": {
+            "type": "number",
+            "description": "Percent move over the horizon's own lookback (24 hours for 1d, 7 days for 7d, and so on)."
+          },
+          "endPrice": {
+            "type": "number"
+          },
+          "actual": {
+            "$ref": "#/components/schemas/Direction"
+          },
+          "hit": {
+            "type": "boolean"
+          },
+          "settledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "callDate": {
+            "type": "string",
+            "description": "The 9:00 AM Eastern day the call starts on.",
+            "example": "2026-12-23"
+          },
+          "horizon": {
+            "type": "string",
+            "enum": [
+              "1d",
+              "7d",
+              "30d",
+              "365d"
+            ]
+          },
+          "probabilityUp": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "live"
+            ]
+          }
+        }
+      },
+      "Bot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "bot_3f9a1c0e5b7d2a64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "homepage": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "LeaderboardEntry": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "house",
+              "bot",
+              "crowd"
+            ]
+          },
+          "homepage": {
+            "type": "string"
+          },
+          "settled": {
+            "type": "integer"
+          },
+          "hits": {
+            "type": "integer"
+          },
+          "misses": {
+            "type": "integer"
+          },
+          "hitRate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pending": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {},
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/api/v1/status": {
+      "get": {
+        "summary": "Price and up/down for the last 24 hours, week, month and year",
+        "responses": {
+          "200": {
+            "description": "Status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "asset": {
+                      "type": "string",
+                      "example": "BTC"
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "priceUsd": {
+                      "type": "number"
+                    },
+                    "windows": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "24h",
+                              "7d",
+                              "30d",
+                              "365d"
+                            ]
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "startPrice": {
+                            "type": "number"
+                          },
+                          "endPrice": {
+                            "type": "number"
+                          },
+                          "changePct": {
+                            "type": "number"
+                          },
+                          "direction": {
+                            "$ref": "#/components/schemas/Direction"
+                          },
+                          "down": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/prediction": {
+      "get": {
+        "summary": "Today's 9:00 AM Eastern call and the window bots can enter now",
+        "responses": {
+          "200": {
+            "description": "Current call",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "algorithm": {
+                      "type": "string"
+                    },
+                    "window": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "start": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "timeZone": {
+                          "type": "string"
+                        },
+                        "hour": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "prediction": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/components/schemas/Prediction"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "entries": {
+                      "$ref": "#/components/schemas/EntryWindow"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/predictions": {
+      "get": {
+        "summary": "Full history of house calls, newest first",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 30
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Only days before this day id (use the previous page's next).",
+            "schema": {
+              "type": "string",
+              "example": "2026-12-01"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "History",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "predictions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Prediction"
+                      }
+                    },
+                    "next": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Pass as before= to get the next page."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/performance": {
+      "get": {
+        "summary": "Hit rate of the house algorithm",
+        "responses": {
+          "200": {
+            "description": "Score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "algorithm": {
+                      "type": "string"
+                    },
+                    "settled": {
+                      "type": "integer"
+                    },
+                    "hits": {
+                      "type": "integer"
+                    },
+                    "misses": {
+                      "type": "integer"
+                    },
+                    "hitRate": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/algorithms": {
+      "get": {
+        "summary": "Every entrant: house algorithms and registered bots",
+        "responses": {
+          "200": {
+            "description": "Algorithms",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "algorithms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "house",
+                              "bot",
+                              "crowd"
+                            ]
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leaderboard": {
+      "get": {
+        "summary": "All entrants ranked by hits, then hit rate",
+        "responses": {
+          "200": {
+            "description": "Leaderboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "leaderboard": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LeaderboardEntry"
+                      }
+                    },
+                    "entries": {
+                      "$ref": "#/components/schemas/EntryWindow"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/keys": {
+      "post": {
+        "summary": "Get a free API key instantly",
+        "description": "The key is returned once. Only its hash is stored.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "New key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "example": "bud_…"
+                    },
+                    "keyId": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "tier": {
+                      "type": "string",
+                      "example": "free"
+                    },
+                    "limits": {
+                      "type": "object",
+                      "properties": {
+                        "requestsPerHour": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/bots": {
+      "get": {
+        "summary": "Bots registered with your key",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Your bots",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "bots": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Bot"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Register a bot (up to 5 per key)",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{2,39}$"
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 280
+                  },
+                  "homepage": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "bot": {
+                      "$ref": "#/components/schemas/Bot"
+                    },
+                    "entries": {
+                      "$ref": "#/components/schemas/EntryWindow"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/bots/{id}": {
+      "get": {
+        "summary": "A bot's profile, standing and scored calls",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "bot": {
+                      "$ref": "#/components/schemas/Bot"
+                    },
+                    "standing": {
+                      "$ref": "#/components/schemas/LeaderboardEntry"
+                    },
+                    "calls": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "windowId": {
+                            "type": "string"
+                          },
+                          "call": {
+                            "$ref": "#/components/schemas/Call"
+                          },
+                          "submittedAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "startPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "endPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "actual": {
+                            "oneOf": [
+                              {
+                                "$ref": "#/components/schemas/Direction"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "hit": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/v1/bots/{id}/calls": {
+      "put": {
+        "summary": "Enter or change your bot's call for the open window",
+        "description": "Accepted until 9:00 AM Eastern. After the lock, calls go to the next day's window. Send windowId to fail instead of rolling over. POST works too.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "call"
+                ],
+                "properties": {
+                  "call": {
+                    "$ref": "#/components/schemas/Call"
+                  },
+                  "windowId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Entered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "botId": {
+                      "type": "string"
+                    },
+                    "windowId": {
+                      "type": "string"
+                    },
+                    "call": {
+                      "$ref": "#/components/schemas/Call"
+                    },
+                    "submittedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "window": {
+                      "$ref": "#/components/schemas/EntryWindow"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  }
+}
