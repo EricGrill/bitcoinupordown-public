@@ -171,6 +171,8 @@ export default async function HomePage() {
           <Link href="/since">Up or down since…?</Link>
           {" · "}
           <Link href="/blog">Blog</Link>
+          {" · "}
+          <Link href="/why">Why</Link>
         </p>
       </header>
 
@@ -210,6 +212,13 @@ export default async function HomePage() {
           </section>
         </>
       ) : null}
+
+      <section className="why-strip">
+        <p>
+          Everyone has a Bitcoin prediction. This is where you put yours on record before it happens, so later you can say
+          &ldquo;I said this&rdquo; and prove it. <Link href="/why">Why this site exists →</Link>
+        </p>
+      </section>
 
       {guessBoard ? <GuessPanel initialBoard={guessBoard} showPublicCommitments={false} /> : null}
 

@@ -13,4 +13,13 @@ it("ships saved backtest scores for every current algorithm version (run npm run
   );
   assert.equal(WALK_FORWARD_SCORES[FADE_ID], undefined);
   assert.deepEqual(WALK_FORWARD_RANGE, { start: BACKTEST_START, end: BACKTEST_END });
+  for (const horizons of Object.values(WALK_FORWARD_SCORES)) {
+    for (const score of Object.values(horizons)) {
+      assert.equal(score.calibration.length, 10);
+      assert.equal(
+        score.calibration.reduce((sum, bucket) => sum + bucket.sampleSize, 0),
+        score.settled,
+      );
+    }
+  }
 });

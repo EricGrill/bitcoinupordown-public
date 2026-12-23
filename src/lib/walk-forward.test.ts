@@ -24,6 +24,16 @@ describe("walkForwardBacktest", () => {
     assert.equal(result[ALWAYS_UP_ID]["1d"].gapToAlwaysUp, 0);
     assert.ok(result[MOMENTUM_ID]["1d"].settled >= 0);
     assert.equal(result[MOMENTUM_ID]["1d"].source, "backtest");
+    const alwaysUp = result[ALWAYS_UP_ID]["1d"];
+    assert.equal(
+      alwaysUp.calibration.reduce((sum, bucket) => sum + bucket.sampleSize, 0),
+      alwaysUp.settled,
+    );
+    assert.equal(alwaysUp.calibration[9].sampleSize, alwaysUp.settled);
+    assert.equal(
+      alwaysUp.calibration.slice(0, 9).reduce((sum, bucket) => sum + bucket.sampleSize, 0),
+      0,
+    );
   });
 
   it("looks back exactly one horizon, so momentum matches the homepage backtest", async () => {

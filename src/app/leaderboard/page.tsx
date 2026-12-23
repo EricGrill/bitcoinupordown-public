@@ -4,13 +4,15 @@ import { buildAlgorithmBoard, type HorizonScore } from "@/lib/algorithm-scores";
 import { currentPredictionWindow } from "@/lib/clock";
 import { ensureDailyJob } from "@/lib/ensure-daily";
 import { HORIZONS, type HorizonId } from "@/lib/horizons";
-import { WALK_FORWARD_SCORES } from "@/lib/walk-forward-live";
+import { WALK_FORWARD_RANGE, WALK_FORWARD_SCORES } from "@/lib/walk-forward-live";
+import { CalibrationChart } from "./CalibrationChart";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Algorithm leaderboard · Bitcoin Up or Down",
-  description: "Live scores for every 9:00 AM Eastern prediction algorithm, with sample size and the gap to always-up.",
+  description:
+    "Live scores and backtest calibration for every 9:00 AM Eastern prediction algorithm, with sample size and the gap to always-up.",
 };
 
 function rate(value: number | null) {
@@ -71,7 +73,7 @@ export default async function LeaderboardPage() {
           opposite of the house momentum call. Its live record starts at launch. A reversed 1-day backtest would
           sit only slightly above always-up and is probably noise, not a trading edge.
         </p>
-        <table>
+        <div className="table-scroll"><table>
           <thead>
             <tr>
               <th>Algorithm</th>
@@ -100,7 +102,7 @@ export default async function LeaderboardPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       {HORIZONS.map((horizon) => (
@@ -110,7 +112,7 @@ export default async function LeaderboardPage() {
             Sample size is the settled count. Gap to always-up is this algorithm&apos;s hit rate minus the always-up
             hit rate on the same settled days.
           </p>
-          <table>
+          <div className="table-scroll"><table>
             <thead>
               <tr>
                 <th>Algorithm</th>
@@ -131,7 +133,7 @@ export default async function LeaderboardPage() {
                   </tr>
                 ))}
             </tbody>
-          </table>
+          </table></div>
         </section>
       ))}
 
@@ -145,6 +147,34 @@ export default async function LeaderboardPage() {
           <div key={horizon.id}>
             <h3>{horizon.label}</h3>
             <BacktestTable board={board} horizon={horizon.id} />
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Calibration · Backtest</h2>
+        <p className="note">
+          When an algorithm says 90% up, how often did Bitcoin actually rise? Each dot summarizes one 10-point
+          probability bin. The dashed line is perfect calibration: dots above it mean the algorithm was too
+          pessimistic, and dots below it mean it was too confident. Data from {WALK_FORWARD_RANGE.start} through{" "}
+          {WALK_FORWARD_RANGE.end}. Backtest only, never mixed with live scores. Algorithms without a saved backtest
+          are omitted.
+        </p>
+        {HORIZONS.map((horizon) => (
+          <div className="calibration-horizon" key={horizon.id}>
+            <h3>{horizon.label}</h3>
+            <div className="calibration-grid">
+              {board
+                .filter((row) => row.backtest[horizon.id].calibration?.some((bucket) => bucket.sampleSize > 0))
+                .map((row) => (
+                  <CalibrationChart
+                    key={row.id}
+                    algorithm={row.name}
+                    horizon={horizon.label}
+                    score={row.backtest[horizon.id]}
+                  />
+                ))}
+            </div>
           </div>
         ))}
       </section>
@@ -164,7 +194,7 @@ function BacktestTable({
   horizon: HorizonId;
 }) {
   return (
-    <table>
+    <div className="table-scroll"><table>
       <thead>
         <tr>
           <th>Algorithm</th>
@@ -182,6 +212,6 @@ function BacktestTable({
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 }
