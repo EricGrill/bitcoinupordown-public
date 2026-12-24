@@ -6,6 +6,7 @@ import {
   type EntrantForecast,
 } from "./algorithms.ts";
 import { HORIZONS, type HorizonId } from "./horizons.ts";
+import type { CalibrationBucket } from "./calibration.ts";
 import { summarizePerformance, type ScoreSummary, type SettledPrediction } from "./score.ts";
 import type { StoredPrediction } from "./store.ts";
 import type { WalkForwardScore } from "./walk-forward.ts";
@@ -14,6 +15,7 @@ export type HorizonScore = ScoreSummary & {
   sampleSize: number;
   alwaysUp: ScoreSummary["baseline"];
   gapToAlwaysUp: number | null;
+  calibration?: CalibrationBucket[];
 };
 
 export type AlgorithmBoardRow = {
@@ -37,7 +39,7 @@ function emptyScore(): HorizonScore {
   };
 }
 
-function toHorizonScore(summary: ScoreSummary): HorizonScore {
+function toHorizonScore(summary: ScoreSummary & { calibration?: CalibrationBucket[] }): HorizonScore {
   return {
     ...summary,
     sampleSize: summary.settled,

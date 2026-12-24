@@ -7,6 +7,8 @@ import { CORE_ENTRANT_IDS, FADE_ID } from "./algorithms.ts";
 import { publishedCoreEntrants } from "./algorithm-scores.ts";
 import { runDailyJob } from "./daily-job.ts";
 import { houseLiveCalls } from "./house.ts";
+import { SETTLEMENT_EXCHANGES, SettlementPriceError, medianPrice } from "./settlement-price.ts";
+import { loadSettlementWaits } from "./settlement-wait.ts";
 import { loadStore } from "./store.ts";
 
 const CORE_CALLS = CORE_ENTRANT_IDS.length * 4;
@@ -29,6 +31,25 @@ async function priceAt(at: Date): Promise<number> {
     return 40000;
   }
   throw new Error(`asked for a price that is not at 9 AM: ${at.toISOString()}`);
+}
+
+function quorumPriceAt(count: number, attempts = { value: 0 }) {
+  return async (at: Date, callDate: string): Promise<number> => {
+    if (callDate < "2026-12-23") return priceAt(at);
+    attempts.value += 1;
+    const quotes = SETTLEMENT_EXCHANGES.slice(0, count).map((exchange, index) => ({
+      exchange,
+      price: 45000 + index * 100,
+    }));
+    if (quotes.length < 3) {
+      throw new SettlementPriceError(
+        `Only ${quotes.length} exchanges answered`,
+        quotes,
+        SETTLEMENT_EXCHANGES.slice(count),
+      );
+    }
+    return medianPrice(quotes.map((quote) => quote.price));
+  };
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -167,4 +188,75 @@ describe("runDailyJob", () => {
     assert.equal(JSON.stringify((await loadStore(dir)).predictions), snapshot);
     assert.equal(firstSettle.settled.find((row) => row.horizon === "1d" && row.algorithm === "momentum-24h")?.hit, false);
   });
+
+  for (const late of [false, true]) {
+    const runAt = late ? "2026-12-24T20:00:00.000Z" : "2026-12-24T14:00:00.000Z";
+    const mode = late ? "recovered late run" : "live run";
+
+    for (const count of [0, 2, 3, 5]) {
+      it(`${mode} with ${count} exchanges ${count < 3 ? "waits" : "settles at the median"}`, async () => {
+        await run("2026-12-23T14:00:00.000Z");
+        const result = await runDailyJob({
+          now: new Date(runAt),
+          dataDir: dir,
+          priceAt: quorumPriceAt(count),
+          history,
+        });
+        const houseDay = houseLiveCalls(await loadStore(dir).then((store) => store.predictions)).find(
+          (row) => row.callDate === "2026-12-23" && row.horizon === "1d",
+        );
+        if (count < 3) {
+          assert.equal(result.settled.length, 0);
+          assert.equal(result.created.length, 0);
+          assert.equal(result.waiting.length, 1);
+          assert.equal(result.waiting[0].status, "waiting_quorum");
+          assert.equal(result.waiting[0].quotes.length, count);
+          assert.equal(result.waiting[0].missing.length, 5 - count);
+          assert.equal(houseDay?.settledAt, undefined);
+          assert.deepEqual(await loadSettlementWaits(dir), {
+            [`median:${runAt.slice(0, 10)}T14:00:00.000Z`]: result.waiting[0],
+          });
+        } else {
+          assert.equal(result.waiting.length, 0);
+          assert.equal(result.settled.length, CORE_ENTRANT_IDS.length);
+          assert.equal(result.created.length, CORE_CALLS);
+          assert.equal(houseDay?.endPrice, count === 3 ? 45100 : 45200);
+          assert.ok(houseDay?.settledAt);
+          assert.deepEqual(await loadSettlementWaits(dir), {});
+        }
+      });
+    }
+
+    it(`${mode} retries after 5 minutes and recovers when a third exchange answers`, async () => {
+      await run("2026-12-23T14:00:00.000Z");
+      const attempts = { value: 0 };
+      const now = new Date(runAt);
+      const failed = await runDailyJob({ now, dataDir: dir, priceAt: quorumPriceAt(2, attempts), history });
+      const firstAttempts = attempts.value;
+      assert.equal(failed.waiting[0].quotes.length, 2);
+      assert.equal(failed.waiting[0].nextRetryAt, new Date(now.getTime() + 5 * 60_000).toISOString());
+
+      const early = await runDailyJob({
+        now: new Date(now.getTime() + 60_000),
+        dataDir: dir,
+        priceAt: quorumPriceAt(3, attempts),
+        history,
+      });
+      assert.equal(early.waiting.length, 1);
+      assert.equal(early.settled.length, 0);
+      assert.equal(attempts.value, firstAttempts);
+
+      const recovered = await runDailyJob({
+        now: new Date(now.getTime() + 5 * 60_000),
+        dataDir: dir,
+        priceAt: quorumPriceAt(3, attempts),
+        history,
+      });
+      assert.equal(recovered.waiting.length, 0);
+      assert.equal(recovered.settled.length, CORE_ENTRANT_IDS.length);
+      assert.equal(recovered.created.length, CORE_CALLS);
+      assert.ok(attempts.value > firstAttempts);
+      assert.deepEqual(await loadSettlementWaits(dir), {});
+    });
+  }
 });

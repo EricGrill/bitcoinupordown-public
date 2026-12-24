@@ -7,6 +7,7 @@ import {
   type PriceSample,
 } from "./algorithms.ts";
 import { BACKTEST_END, BACKTEST_START, type DailyClose } from "./backtest.ts";
+import { calibrationByDecile, type CalibrationBucket } from "./calibration.ts";
 import { zonedTimeToUtc } from "./clock.ts";
 import { HORIZONS, type HorizonId } from "./horizons.ts";
 import { dvolAtOrBefore, type DvolPoint } from "./options-odds.ts";
@@ -17,6 +18,7 @@ export type WalkForwardScore = ScoreSummary & {
   algorithm: string;
   alwaysUp: ScoreSummary["baseline"];
   gapToAlwaysUp: number | null;
+  calibration: CalibrationBucket[];
 };
 
 function addUtcDays(date: string, days: number): string {
@@ -116,6 +118,7 @@ export async function walkForwardBacktest(
           summary.hitRate == null || summary.baseline.hitRate == null
             ? null
             : summary.hitRate - summary.baseline.hitRate,
+        calibration: calibrationByDecile(horizons[horizon.id]),
       };
     }
   }

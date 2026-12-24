@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "drand-client": "^1.4.2",
+    "mmdb-lib": "3.0.5",
     "next": "16.5.0",
     "nostr-tools": "^2.26.1",
     "opentimestamps": "^0.4.9",

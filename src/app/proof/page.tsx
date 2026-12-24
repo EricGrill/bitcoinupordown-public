@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NostrLinks, NostrWitness, StampLinks, TimestampLimits } from "@/app/proof-bits";
 import { VerifyButton } from "@/app/VerifyButton";
+import { WaitingForPrices } from "@/app/WaitingForPrices";
 import { loadStampIndex, settlementDate, type StampIndex } from "@/lib/attest";
 import { currentPredictionWindow } from "@/lib/clock";
 import { ensureDailyJob } from "@/lib/ensure-daily";
@@ -15,6 +16,11 @@ import {
   type NostrIndex,
 } from "@/lib/nostr";
 import { PUBLIC_SOURCE } from "@/lib/public-source";
+import {
+  loadSettlementWaits,
+  settlementWaitFor,
+  type SettlementWaitBook,
+} from "@/lib/settlement-wait";
 import { defaultDataDir, loadStore, type StoredPrediction } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +48,7 @@ export default async function ProofPage() {
   let stamps: StampIndex = { calls: {}, settlements: {} };
   let nostr: NostrIndex = { pubkey: null, npub: null, calls: {}, settlements: {} };
   let predictions: StoredPrediction[] = [];
+  let settlementWaits: SettlementWaitBook = {};
   let error: string | null = null;
 
   try {
@@ -49,6 +56,7 @@ export default async function ProofPage() {
     history = houseLiveCalls(store.predictions).slice().reverse();
     stamps = await loadStampIndex(defaultDataDir());
     predictions = store.predictions;
+    settlementWaits = await loadSettlementWaits(defaultDataDir());
     nostr = await loadNostrIndex(defaultDataDir());
   } catch (caught) {
     error = caught instanceof Error ? caught.message : "Could not load proof records";
@@ -73,6 +81,10 @@ export default async function ProofPage() {
       </header>
 
       {error ? <p className="note">Proof records are unavailable right now: {error}</p> : null}
+
+      {Object.values(settlementWaits).map((wait) => (
+        <WaitingForPrices key={`${wait.rule}:${wait.at}`} wait={wait} now={now} />
+      ))}
 
       {today ? (
         <section>
@@ -136,50 +148,53 @@ export default async function ProofPage() {
               </tr>
             </thead>
             <tbody>
-              {history.map((row) => (
-                <tr key={row.id}>
-                  <td>{row.callDate}</td>
-                  <td>{HORIZONS.find((horizon) => horizon.id === row.horizon)?.label ?? row.horizon}</td>
-                  <td className={row.predicted}>{label(row.predicted)}</td>
-                  <td>{odds(row.probabilityUp)}</td>
-                  <td className={row.actual ?? "flat"}>{row.actual ? label(row.actual) : "Open"}</td>
-                  <td>{row.hit == null ? "Pending" : row.hit ? "Hit" : "Miss"}</td>
-                  <td>
-                    <StampLinks date={row.callDate} kind="calls" status={stamps.calls[row.callDate]?.status} />
-                    {row.settledAt ? (
-                      <>
-                        <br />
-                        <StampLinks
-                          date={settlementDate(row)}
-                          kind="settlements"
-                          status={stamps.settlements[settlementDate(row)]?.status}
-                        />
-                      </>
-                    ) : null}
-                  </td>
-                  <td>
-                    <NostrLinks
-                      date={row.callDate}
-                      kind="calls"
-                      post={nostr.calls[row.callDate]}
-                      identity={siteNostr}
-                      compact
-                    />
-                    {row.settledAt ? (
-                      <>
-                        <br />
-                        <NostrLinks
-                          date={settlementDate(row)}
-                          kind="settlements"
-                          post={nostr.settlements[settlementDate(row)]}
-                          identity={siteNostr}
-                          compact
-                        />
-                      </>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
+              {history.map((row) => {
+                const wait = settlementWaitFor(settlementWaits, row.callDate, new Date(row.endsAt));
+                return (
+                  <tr key={row.id}>
+                    <td>{row.callDate}</td>
+                    <td>{HORIZONS.find((horizon) => horizon.id === row.horizon)?.label ?? row.horizon}</td>
+                    <td className={row.predicted}>{label(row.predicted)}</td>
+                    <td>{odds(row.probabilityUp)}</td>
+                    <td className={row.actual ?? "flat"}>{row.actual ? label(row.actual) : wait ? "Waiting" : "Open"}</td>
+                    <td>{row.hit == null ? (wait ? "Waiting for prices" : "Pending") : row.hit ? "Hit" : "Miss"}</td>
+                    <td>
+                      <StampLinks date={row.callDate} kind="calls" status={stamps.calls[row.callDate]?.status} />
+                      {row.settledAt ? (
+                        <>
+                          <br />
+                          <StampLinks
+                            date={settlementDate(row)}
+                            kind="settlements"
+                            status={stamps.settlements[settlementDate(row)]?.status}
+                          />
+                        </>
+                      ) : null}
+                    </td>
+                    <td>
+                      <NostrLinks
+                        date={row.callDate}
+                        kind="calls"
+                        post={nostr.calls[row.callDate]}
+                        identity={siteNostr}
+                        compact
+                      />
+                      {row.settledAt ? (
+                        <>
+                          <br />
+                          <NostrLinks
+                            date={settlementDate(row)}
+                            kind="settlements"
+                            post={nostr.settlements[settlementDate(row)]}
+                            identity={siteNostr}
+                            compact
+                          />
+                        </>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </section>

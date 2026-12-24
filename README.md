@@ -6,6 +6,7 @@ Shows whether Bitcoin is up or down, publishes that as an API, and records four 
 
 - Homepage: spot price, up/down for the last 24 hours, week, month, and year, today's four calls with probabilities, a challenge headline from the saved 1-day backtest, live scores, and a separate backtest. Proof hashes, Nostr details, and public commitments live on `/proof`.
 - `/since` and `/since/YYYY-MM-DD`: whether Bitcoin is up or down since a date's Coinbase daily UTC close, with a shareable URL for each date.
+- `/why`: why the site exists and what "on record" means.
 - `/blog`, `/blog/<slug>`, `/blog/feed.xml`, and `/sitemap.xml` — Markdown posts in `src/content/blog`. Drafts stay unpublished.
 - `/leaderboard` and `GET /api/algorithms` — every versioned algorithm's live scores by horizon, sample size, and gap to always-up.
 - Share cards: dated 1200×630 Open Graph images for the homepage call, `/profile/<pubkey>` and `/since/<date>`.
@@ -29,7 +30,7 @@ The homepage house call is still momentum over the same horizon (`momentum-24h`,
 
 Six core algorithms publish every morning on all four horizons: always-up (`always-up@1`), momentum (`momentum@1`), fade the bot (`fade@1`, the opposite of momentum, with probability `1 - p`), a realized-volatility model (`realized-vol@1`), walk-forward logistic regression (`logit-returns@1`), and a blend (`blend@1`). Fade stays out of the blend, and its live record starts at launch. If Deribit's free public options or DVOL feed is available, options-implied odds (`options-implied@1`) compete as well. Each algorithm sees only prices and quotes stamped at or before 9:00 AM Eastern. A changed algorithm gets a new version id and starts a new record.
 
-Calls are made and scored from the price at exactly 9:00 AM Eastern on the start and end dates, looked up by the minute and saved, so a late or repeated run gives the same result. From December 23, 2026 that price is the median of Coinbase, Bitstamp, Bitfinex, Kraken and Gemini. An exchange with no price in the last 15 minutes is left out. With fewer than three, the call or result waits and retries. Earlier calls are scored on Coinbase, the rule they were made under.
+Calls are made and scored from the price at exactly 9:00 AM Eastern on the start and end dates, looked up by the minute and saved, so a late or repeated run gives the same result. From December 23, 2026 that price is the median of Coinbase, Bitstamp, Bitfinex, Kraken and Gemini. An exchange with no price in the last 15 minutes is left out. With fewer than three, the call or result waits and retries every 5 minutes. After 6 hours `GET /api/health/settlement` returns 503; `GET /api/health` stays green, because the container check probes it and a stall must not take the site down. Earlier calls are scored on Coinbase, the rule they were made under.
 
 The prediction clock uses `America/New_York`, so the call stays at 9:00 AM Eastern through daylight saving time.
 

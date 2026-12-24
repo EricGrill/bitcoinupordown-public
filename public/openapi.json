@@ -126,6 +126,44 @@
             "type": "string",
             "format": "date-time"
           },
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting_quorum"
+            ],
+            "description": "Present when this result is waiting for at least three exchange prices."
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExchangeQuote"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "coinbase",
+                "bitstamp",
+                "bitfinex",
+                "kraken",
+                "gemini"
+              ]
+            }
+          },
+          "waitingSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastAttemptAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nextRetryAt": {
+            "type": "string",
+            "format": "date-time"
+          },
           "callDate": {
             "type": "string",
             "description": "The 9:00 AM Eastern day the call starts on.",
@@ -150,6 +188,69 @@
             "enum": [
               "live"
             ]
+          }
+        }
+      },
+      "ExchangeQuote": {
+        "type": "object",
+        "properties": {
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "coinbase",
+              "bitstamp",
+              "bitfinex",
+              "kraken",
+              "gemini"
+            ]
+          },
+          "price": {
+            "type": "number"
+          }
+        }
+      },
+      "SettlementWait": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "waiting_quorum"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "median"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "waitingSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastAttemptAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nextRetryAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExchangeQuote"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -323,6 +424,45 @@
                   "properties": {
                     "algorithm": {
                       "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "waiting_quorum"
+                      ]
+                    },
+                    "quotes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ExchangeQuote"
+                      }
+                    },
+                    "missing": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "retryEverySeconds": {
+                      "type": "integer",
+                      "example": 300
+                    },
+                    "stallAfterHours": {
+                      "type": "integer",
+                      "example": 6
+                    },
+                    "waiting": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SettlementWait"
+                      }
+                    },
+                    "calls": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Prediction"
+                      }
                     },
                     "window": {
                       "type": "object",

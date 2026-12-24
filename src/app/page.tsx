@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuessPanel } from "@/app/GuessPanel";
 import { RitualPanel } from "@/app/RitualPanel";
+import { WaitingForPrices } from "@/app/WaitingForPrices";
 import { loadApiData } from "@/lib/api-store";
 import { buildLeaderboard, type LeaderboardEntry } from "@/lib/bots";
 import { savedHouseChallengeCopy } from "@/lib/challenge";
@@ -15,6 +16,11 @@ import { houseLiveCalls } from "@/lib/house";
 import { liveScoresByHorizon } from "@/lib/performance";
 import { loadBacktestScores } from "@/lib/backtest-live";
 import { backtestHorizons, type BacktestHorizonScore } from "@/lib/backtest";
+import {
+  loadSettlementWaits,
+  settlementWaitFor,
+  type SettlementWaitBook,
+} from "@/lib/settlement-wait";
 import { buildStatusPayload } from "@/lib/status";
 import { defaultDataDir, loadStore, type StoredPrediction } from "@/lib/store";
 import { WINDOWS } from "@/lib/windows";
@@ -120,6 +126,7 @@ export default async function HomePage() {
   let history: StoredPrediction[] = [];
   let leaderboard: LeaderboardEntry[] = [];
   let predictions: StoredPrediction[] = [];
+  let settlementWaits: SettlementWaitBook = {};
 
   try {
     const quote = await fetchMarketQuote(now.getTime());
@@ -140,6 +147,7 @@ export default async function HomePage() {
     live = liveScoresByHorizon(store.predictions);
     history = houseLiveCalls(store.predictions).slice().reverse();
     predictions = store.predictions;
+    settlementWaits = await loadSettlementWaits(defaultDataDir());
     const guessStore = await loadGuessStore(defaultDataDir());
     leaderboard = buildLeaderboard(await loadApiData(defaultDataDir()), store.predictions, guessStore.guesses);
   } catch (caught) {
@@ -171,6 +179,8 @@ export default async function HomePage() {
           <Link href="/since">Up or down since…?</Link>
           {" · "}
           <Link href="/blog">Blog</Link>
+          {" · "}
+          <Link href="/why">Why</Link>
         </p>
       </header>
 
@@ -182,6 +192,9 @@ export default async function HomePage() {
       {error && !status ? (
         <p className="note">Price feed is unavailable right now: {error}</p>
       ) : null}
+      {Object.values(settlementWaits).map((wait) => (
+        <WaitingForPrices key={`${wait.rule}:${wait.at}`} wait={wait} now={now} />
+      ))}
       {status ? (
         <>
           <section className="hero">
@@ -210,6 +223,13 @@ export default async function HomePage() {
           </section>
         </>
       ) : null}
+
+      <section className="why-strip">
+        <p>
+          Everyone has a Bitcoin prediction. This is where you put yours on record before it happens, so later you can say
+          &ldquo;I said this&rdquo; and prove it. <Link href="/why">Why this site exists →</Link>
+        </p>
+      </section>
 
       {guessBoard ? <GuessPanel initialBoard={guessBoard} showPublicCommitments={false} /> : null}
 
@@ -321,16 +341,19 @@ export default async function HomePage() {
               </tr>
             </thead>
             <tbody>
-              {history.map((row) => (
-                <tr key={row.id}>
-                  <td>{row.callDate}</td>
-                  <td>{HORIZONS.find((horizon) => horizon.id === row.horizon)?.label ?? row.horizon}</td>
-                  <td className={row.predicted}>{label(row.predicted)}</td>
-                  <td>{odds(row.probabilityUp)}</td>
-                  <td className={row.actual ?? "flat"}>{row.actual ? label(row.actual) : "Open"}</td>
-                  <td>{row.hit == null ? "Pending" : row.hit ? "Hit" : "Miss"}</td>
-                </tr>
-              ))}
+              {history.map((row) => {
+                const wait = settlementWaitFor(settlementWaits, row.callDate, new Date(row.endsAt));
+                return (
+                  <tr key={row.id}>
+                    <td>{row.callDate}</td>
+                    <td>{HORIZONS.find((horizon) => horizon.id === row.horizon)?.label ?? row.horizon}</td>
+                    <td className={row.predicted}>{label(row.predicted)}</td>
+                    <td>{odds(row.probabilityUp)}</td>
+                    <td className={row.actual ?? "flat"}>{row.actual ? label(row.actual) : wait ? "Waiting" : "Open"}</td>
+                    <td>{row.hit == null ? (wait ? "Waiting for prices" : "Pending") : row.hit ? "Hit" : "Miss"}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </section>

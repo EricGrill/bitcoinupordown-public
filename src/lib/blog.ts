@@ -4,7 +4,7 @@ import { parse } from "yaml";
 
 export const SITE_URL = "https://bitcoinupordown.com";
 export const BLOG_AUTHOR = "Eric Grill";
-export const MAIN_PAGES = ["/", "/since", "/blog", "/leaderboard", "/proof", "/developers"] as const;
+export const MAIN_PAGES = ["/", "/since", "/blog", "/leaderboard", "/proof", "/developers", "/why"] as const;
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

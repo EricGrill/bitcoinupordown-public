@@ -19,7 +19,79 @@
           "hitRate": 0.5207798871216008,
           "brier": 0.47922011287839916
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 3898,
+            "averageProbabilityUp": 1,
+            "actualUpRate": 0.5207798871216008
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -37,7 +109,79 @@
           "hitRate": 0.5341726618705036,
           "brier": 0.4658273381294964
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 3892,
+            "averageProbabilityUp": 1,
+            "actualUpRate": 0.5341726618705036
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -55,7 +199,79 @@
           "hitRate": 0.5624192297751357,
           "brier": 0.4375807702248643
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 3869,
+            "averageProbabilityUp": 1,
+            "actualUpRate": 0.5624192297751357
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -73,7 +289,79 @@
           "hitRate": 0.677985285795133,
           "brier": 0.322014714204867
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 3534,
+            "averageProbabilityUp": 1,
+            "actualUpRate": 0.677985285795133
+          }
+        ]
       }
     },
     "momentum@1": {
@@ -93,7 +381,79 @@
           "hitRate": 0.5207798871216008,
           "brier": 0.47922011287839916
         },
-        "gapToAlwaysUp": -0.04771677783478706
+        "gapToAlwaysUp": -0.04771677783478706,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 71,
+            "averageProbabilityUp": 0.05615840303478804,
+            "actualUpRate": 0.6197183098591549
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 81,
+            "averageProbabilityUp": 0.16322548238908866,
+            "actualUpRate": 0.5185185185185185
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 150,
+            "averageProbabilityUp": 0.25006190500676895,
+            "actualUpRate": 0.56
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 403,
+            "averageProbabilityUp": 0.35693963812795954,
+            "actualUpRate": 0.5707196029776674
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 1163,
+            "averageProbabilityUp": 0.4589244341727959,
+            "actualUpRate": 0.5391229578675838
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 1199,
+            "averageProbabilityUp": 0.5425999437392065,
+            "actualUpRate": 0.49124270225187655
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 444,
+            "averageProbabilityUp": 0.6410260320038047,
+            "actualUpRate": 0.5067567567567568
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 211,
+            "averageProbabilityUp": 0.7399385386480118,
+            "actualUpRate": 0.5308056872037915
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 82,
+            "averageProbabilityUp": 0.846772605753932,
+            "actualUpRate": 0.4878048780487805
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 94,
+            "averageProbabilityUp": 0.9431209070574794,
+            "actualUpRate": 0.39361702127659576
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -111,7 +471,79 @@
           "hitRate": 0.5341726618705036,
           "brier": 0.4658273381294964
         },
-        "gapToAlwaysUp": -0.03802672147995889
+        "gapToAlwaysUp": -0.03802672147995889,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 453,
+            "averageProbabilityUp": 0.05342395956567131,
+            "actualUpRate": 0.5364238410596026
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 172,
+            "averageProbabilityUp": 0.15269498637891782,
+            "actualUpRate": 0.5174418604651163
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 286,
+            "averageProbabilityUp": 0.25206364568524886,
+            "actualUpRate": 0.527972027972028
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 352,
+            "averageProbabilityUp": 0.35632980226614125,
+            "actualUpRate": 0.5681818181818182
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 543,
+            "averageProbabilityUp": 0.44888024675186095,
+            "actualUpRate": 0.5414364640883977
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 495,
+            "averageProbabilityUp": 0.5495351855523196,
+            "actualUpRate": 0.5111111111111111
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 387,
+            "averageProbabilityUp": 0.6485217914579179,
+            "actualUpRate": 0.524547803617571
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 287,
+            "averageProbabilityUp": 0.7487744470261981,
+            "actualUpRate": 0.46689895470383275
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 192,
+            "averageProbabilityUp": 0.8487138152340333,
+            "actualUpRate": 0.46875
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 725,
+            "averageProbabilityUp": 0.9470683939376784,
+            "actualUpRate": 0.5820689655172414
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -129,7 +561,79 @@
           "hitRate": 0.5624192297751357,
           "brier": 0.4375807702248643
         },
-        "gapToAlwaysUp": -0.03644352545877483
+        "gapToAlwaysUp": -0.03644352545877483,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 937,
+            "averageProbabilityUp": 0.05162919391748685,
+            "actualUpRate": 0.5624332977588047
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 136,
+            "averageProbabilityUp": 0.15223217200420022,
+            "actualUpRate": 0.5588235294117647
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 169,
+            "averageProbabilityUp": 0.25607187035275447,
+            "actualUpRate": 0.5266272189349113
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 212,
+            "averageProbabilityUp": 0.35118008730194256,
+            "actualUpRate": 0.4669811320754717
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 209,
+            "averageProbabilityUp": 0.44886027137446893,
+            "actualUpRate": 0.5311004784688995
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 180,
+            "averageProbabilityUp": 0.5486129817496463,
+            "actualUpRate": 0.5666666666666667
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 197,
+            "averageProbabilityUp": 0.6495060536943579,
+            "actualUpRate": 0.5431472081218274
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 175,
+            "averageProbabilityUp": 0.7519695407918732,
+            "actualUpRate": 0.6228571428571429
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 173,
+            "averageProbabilityUp": 0.844406458272846,
+            "actualUpRate": 0.5895953757225434
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 1481,
+            "averageProbabilityUp": 0.9489281227379709,
+            "actualUpRate": 0.5766374071573261
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -147,7 +651,79 @@
           "hitRate": 0.677985285795133,
           "brier": 0.322014714204867
         },
-        "gapToAlwaysUp": -0.12988115449915105
+        "gapToAlwaysUp": -0.12988115449915105,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 714,
+            "averageProbabilityUp": 0.05034474930760279,
+            "actualUpRate": 0.8067226890756303
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 17,
+            "averageProbabilityUp": 0.15801823475197907,
+            "actualUpRate": 0.5882352941176471
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 15,
+            "averageProbabilityUp": 0.2510391247875704,
+            "actualUpRate": 0.4666666666666667
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 14,
+            "averageProbabilityUp": 0.3549932001773168,
+            "actualUpRate": 0.8571428571428571
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 15,
+            "averageProbabilityUp": 0.45290635623886716,
+            "actualUpRate": 0.8
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 101,
+            "averageProbabilityUp": 0.505786837283878,
+            "actualUpRate": 1
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 17,
+            "averageProbabilityUp": 0.6416412939620492,
+            "actualUpRate": 0.7058823529411765
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 14,
+            "averageProbabilityUp": 0.7435112189915286,
+            "actualUpRate": 0.7857142857142857
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 12,
+            "averageProbabilityUp": 0.8433676769425671,
+            "actualUpRate": 0.8333333333333334
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 2615,
+            "averageProbabilityUp": 0.9498856909891116,
+            "actualUpRate": 0.6290630975143403
+          }
+        ]
       }
     },
     "realized-vol@1": {
@@ -167,7 +743,79 @@
           "hitRate": 0.5207798871216008,
           "brier": 0.47922011287839916
         },
-        "gapToAlwaysUp": -0.04771677783478706
+        "gapToAlwaysUp": -0.04771677783478706,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 311,
+            "averageProbabilityUp": 0.058859078916290185,
+            "actualUpRate": 0.5498392282958199
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 278,
+            "averageProbabilityUp": 0.15314411993182875,
+            "actualUpRate": 0.5755395683453237
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 314,
+            "averageProbabilityUp": 0.250333420317073,
+            "actualUpRate": 0.5159235668789809
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 397,
+            "averageProbabilityUp": 0.3534729766011161,
+            "actualUpRate": 0.5617128463476071
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 568,
+            "averageProbabilityUp": 0.45112216901598157,
+            "actualUpRate": 0.5475352112676056
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 528,
+            "averageProbabilityUp": 0.5480975263024337,
+            "actualUpRate": 0.4981060606060606
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 458,
+            "averageProbabilityUp": 0.6482346718685382,
+            "actualUpRate": 0.4847161572052402
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 362,
+            "averageProbabilityUp": 0.7482838511683905,
+            "actualUpRate": 0.4613259668508287
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 306,
+            "averageProbabilityUp": 0.8483384420892821,
+            "actualUpRate": 0.5294117647058824
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 376,
+            "averageProbabilityUp": 0.9408458401128729,
+            "actualUpRate": 0.5026595744680851
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -185,7 +833,79 @@
           "hitRate": 0.5341726618705036,
           "brier": 0.4658273381294964
         },
-        "gapToAlwaysUp": -0.03802672147995889
+        "gapToAlwaysUp": -0.03802672147995889,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 309,
+            "averageProbabilityUp": 0.05987089662246826,
+            "actualUpRate": 0.5307443365695793
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 290,
+            "averageProbabilityUp": 0.1480128259221069,
+            "actualUpRate": 0.4793103448275862
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 335,
+            "averageProbabilityUp": 0.2498595103487795,
+            "actualUpRate": 0.564179104477612
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 385,
+            "averageProbabilityUp": 0.3524696150183697,
+            "actualUpRate": 0.5896103896103896
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 487,
+            "averageProbabilityUp": 0.4480280166159234,
+            "actualUpRate": 0.5297741273100616
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 442,
+            "averageProbabilityUp": 0.5494355818177732,
+            "actualUpRate": 0.497737556561086
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 402,
+            "averageProbabilityUp": 0.6490729772704388,
+            "actualUpRate": 0.5
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 375,
+            "averageProbabilityUp": 0.7497259509332567,
+            "actualUpRate": 0.472
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 331,
+            "averageProbabilityUp": 0.8494257170931503,
+            "actualUpRate": 0.5226586102719033
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 536,
+            "averageProbabilityUp": 0.9402237059013043,
+            "actualUpRate": 0.6175373134328358
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -203,7 +923,79 @@
           "hitRate": 0.5624192297751357,
           "brier": 0.4375807702248643
         },
-        "gapToAlwaysUp": -0.03644352545877483
+        "gapToAlwaysUp": -0.03644352545877483,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 311,
+            "averageProbabilityUp": 0.06753461533049523,
+            "actualUpRate": 0.5627009646302251
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 299,
+            "averageProbabilityUp": 0.1491038294277746,
+            "actualUpRate": 0.4682274247491639
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 316,
+            "averageProbabilityUp": 0.25037675185209196,
+            "actualUpRate": 0.5759493670886076
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 360,
+            "averageProbabilityUp": 0.3495777602982567,
+            "actualUpRate": 0.575
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 377,
+            "averageProbabilityUp": 0.4496667479739799,
+            "actualUpRate": 0.5251989389920424
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 331,
+            "averageProbabilityUp": 0.5509814598895288,
+            "actualUpRate": 0.5468277945619335
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 315,
+            "averageProbabilityUp": 0.6488173304362761,
+            "actualUpRate": 0.5333333333333333
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 372,
+            "averageProbabilityUp": 0.7542388109955129,
+            "actualUpRate": 0.5456989247311828
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 449,
+            "averageProbabilityUp": 0.8530745841837915,
+            "actualUpRate": 0.6191536748329621
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 739,
+            "averageProbabilityUp": 0.9418435255887995,
+            "actualUpRate": 0.6008119079837618
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -221,7 +1013,79 @@
           "hitRate": 0.677985285795133,
           "brier": 0.322014714204867
         },
-        "gapToAlwaysUp": -0.12988115449915105
+        "gapToAlwaysUp": -0.12988115449915105,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 267,
+            "averageProbabilityUp": 0.05838200066739661,
+            "actualUpRate": 1
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 124,
+            "averageProbabilityUp": 0.14896485663710554,
+            "actualUpRate": 0.9032258064516129
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 155,
+            "averageProbabilityUp": 0.24942722639351284,
+            "actualUpRate": 0.8
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 124,
+            "averageProbabilityUp": 0.3488128345452576,
+            "actualUpRate": 0.5080645161290323
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 105,
+            "averageProbabilityUp": 0.44348782282920396,
+            "actualUpRate": 0.4857142857142857
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 248,
+            "averageProbabilityUp": 0.537738416770073,
+            "actualUpRate": 0.8387096774193549
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 210,
+            "averageProbabilityUp": 0.6493129048646136,
+            "actualUpRate": 0.7047619047619048
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 190,
+            "averageProbabilityUp": 0.7546706213054127,
+            "actualUpRate": 0.7
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 448,
+            "averageProbabilityUp": 0.8613948824009589,
+            "actualUpRate": 0.7767857142857143
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 1663,
+            "averageProbabilityUp": 0.9440298385790274,
+            "actualUpRate": 0.566446181599519
+          }
+        ]
       }
     },
     "logit-returns@1": {
@@ -241,7 +1105,79 @@
           "hitRate": 0.5207798871216008,
           "brier": 0.47922011287839916
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 3898,
+            "averageProbabilityUp": 0.528268322628122,
+            "actualUpRate": 0.5207798871216008
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -259,7 +1195,79 @@
           "hitRate": 0.5341726618705036,
           "brier": 0.4658273381294964
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 3887,
+            "averageProbabilityUp": 0.54860439014914,
+            "actualUpRate": 0.5343452534087986
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 5,
+            "averageProbabilityUp": 0.600680699077244,
+            "actualUpRate": 0.4
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -277,7 +1285,79 @@
           "hitRate": 0.5624192297751357,
           "brier": 0.4375807702248643
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 2996,
+            "averageProbabilityUp": 0.5624863150985423,
+            "actualUpRate": 0.5437249666221629
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 873,
+            "averageProbabilityUp": 0.642165568808489,
+            "actualUpRate": 0.6265750286368843
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -295,7 +1375,79 @@
           "hitRate": 0.677985285795133,
           "brier": 0.322014714204867
         },
-        "gapToAlwaysUp": 0
+        "gapToAlwaysUp": 0,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 150,
+            "averageProbabilityUp": 0.5,
+            "actualUpRate": 1
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 1987,
+            "averageProbabilityUp": 0.6617659844602996,
+            "actualUpRate": 0.7191746351283341
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 1397,
+            "averageProbabilityUp": 0.7468050255433041,
+            "actualUpRate": 0.5848246241947029
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       }
     },
     "blend@1": {
@@ -315,7 +1467,79 @@
           "hitRate": 0.5207798871216008,
           "brier": 0.47922011287839916
         },
-        "gapToAlwaysUp": -0.015392508978963604
+        "gapToAlwaysUp": -0.015392508978963604,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 414,
+            "averageProbabilityUp": 0.4620573104096441,
+            "actualUpRate": 0.572463768115942
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 1195,
+            "averageProbabilityUp": 0.55831402200879,
+            "actualUpRate": 0.5313807531380753
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 1475,
+            "averageProbabilityUp": 0.6461863692091059,
+            "actualUpRate": 0.5057627118644068
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 657,
+            "averageProbabilityUp": 0.7402810049877797,
+            "actualUpRate": 0.5038051750380518
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 157,
+            "averageProbabilityUp": 0.8339546971284748,
+            "actualUpRate": 0.5159235668789809
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -333,7 +1557,79 @@
           "hitRate": 0.5341726618705036,
           "brier": 0.4658273381294964
         },
-        "gapToAlwaysUp": -0.00565262076053441
+        "gapToAlwaysUp": -0.00565262076053441,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 716,
+            "averageProbabilityUp": 0.4489616699033201,
+            "actualUpRate": 0.5153631284916201
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 904,
+            "averageProbabilityUp": 0.555111363488057,
+            "actualUpRate": 0.5553097345132744
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 980,
+            "averageProbabilityUp": 0.6480408360454711,
+            "actualUpRate": 0.5040816326530613
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 781,
+            "averageProbabilityUp": 0.7527102375311131,
+            "actualUpRate": 0.5147247119078106
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 511,
+            "averageProbabilityUp": 0.8492198373855129,
+            "actualUpRate": 0.6105675146771037
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -351,7 +1647,79 @@
           "hitRate": 0.5624192297751357,
           "brier": 0.4375807702248643
         },
-        "gapToAlwaysUp": -0.026363401395709474
+        "gapToAlwaysUp": -0.026363401395709474,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 952,
+            "averageProbabilityUp": 0.45149931322560943,
+            "actualUpRate": 0.5535714285714286
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 594,
+            "averageProbabilityUp": 0.5501420419356778,
+            "actualUpRate": 0.5252525252525253
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 538,
+            "averageProbabilityUp": 0.6484121409422446,
+            "actualUpRate": 0.5408921933085502
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 904,
+            "averageProbabilityUp": 0.7597959724201039,
+            "actualUpRate": 0.5143805309734514
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 881,
+            "averageProbabilityUp": 0.8570483940048447,
+            "actualUpRate": 0.659477866061294
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -369,7 +1737,79 @@
           "hitRate": 0.677985285795133,
           "brier": 0.322014714204867
         },
-        "gapToAlwaysUp": -0.11460101867572148
+        "gapToAlwaysUp": -0.11460101867572148,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 615,
+            "averageProbabilityUp": 0.4571189493569344,
+            "actualUpRate": 0.8292682926829268
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 134,
+            "averageProbabilityUp": 0.5252338499542869,
+            "actualUpRate": 0.6119402985074627
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 136,
+            "averageProbabilityUp": 0.634725321181767,
+            "actualUpRate": 0.9191176470588235
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 1248,
+            "averageProbabilityUp": 0.7761306344331159,
+            "actualUpRate": 0.45913461538461536
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 733,
+            "averageProbabilityUp": 0.8594904046404823,
+            "actualUpRate": 0.903137789904502
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 668,
+            "averageProbabilityUp": 0.9160476517634132,
+            "actualUpRate": 0.6646706586826348
+          }
+        ]
       }
     },
     "options-implied@1": {
@@ -389,7 +1829,79 @@
           "hitRate": 0.49427480916030536,
           "brier": 0.5057251908396947
         },
-        "gapToAlwaysUp": 0.011450381679389332
+        "gapToAlwaysUp": 0.011450381679389332,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 2096,
+            "averageProbabilityUp": 0.493798296526317,
+            "actualUpRate": 0.49427480916030536
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "7d": {
         "source": "backtest",
@@ -407,7 +1919,79 @@
           "hitRate": 0.49856459330143543,
           "brier": 0.5014354066985646
         },
-        "gapToAlwaysUp": 0.002870813397129135
+        "gapToAlwaysUp": 0.002870813397129135,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 2090,
+            "averageProbabilityUp": 0.4836049915093107,
+            "actualUpRate": 0.49856459330143543
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "30d": {
         "source": "backtest",
@@ -425,7 +2009,79 @@
           "hitRate": 0.5060474117077891,
           "brier": 0.49395258829221095
         },
-        "gapToAlwaysUp": -0.01209482341557816
+        "gapToAlwaysUp": -0.01209482341557816,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 2067,
+            "averageProbabilityUp": 0.4661440778376768,
+            "actualUpRate": 0.5060474117077891
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       },
       "365d": {
         "source": "backtest",
@@ -443,7 +2099,79 @@
           "hitRate": 0.5150115473441108,
           "brier": 0.48498845265588914
         },
-        "gapToAlwaysUp": -0.030023094688221674
+        "gapToAlwaysUp": -0.030023094688221674,
+        "calibration": [
+          {
+            "lowerBound": 0,
+            "upperBound": 0.1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.1,
+            "upperBound": 0.2,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.2,
+            "upperBound": 0.3,
+            "sampleSize": 36,
+            "averageProbabilityUp": 0.28160530678863666,
+            "actualUpRate": 0.19444444444444445
+          },
+          {
+            "lowerBound": 0.3,
+            "upperBound": 0.4,
+            "sampleSize": 1188,
+            "averageProbabilityUp": 0.3647869636721877,
+            "actualUpRate": 0.5336700336700336
+          },
+          {
+            "lowerBound": 0.4,
+            "upperBound": 0.5,
+            "sampleSize": 508,
+            "averageProbabilityUp": 0.4149100886009982,
+            "actualUpRate": 0.4940944881889764
+          },
+          {
+            "lowerBound": 0.5,
+            "upperBound": 0.6,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.6,
+            "upperBound": 0.7,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.7,
+            "upperBound": 0.8,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.8,
+            "upperBound": 0.9,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          },
+          {
+            "lowerBound": 0.9,
+            "upperBound": 1,
+            "sampleSize": 0,
+            "averageProbabilityUp": null,
+            "actualUpRate": null
+          }
+        ]
       }
     }
   }

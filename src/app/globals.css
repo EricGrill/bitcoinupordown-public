@@ -34,6 +34,12 @@ main {
   padding: 2.5rem 1.25rem 4rem;
 }
 
+.site-footer {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+}
+
 .masthead {
   display: flex;
   justify-content: space-between;
@@ -277,6 +283,10 @@ footer {
     padding: 1rem 1rem 3rem;
   }
 
+  .site-footer {
+    padding-inline: 1rem;
+  }
+
   .masthead h1 {
     font-size: 1.55rem;
   }
@@ -455,6 +465,33 @@ code {
   font-size: 1.1rem;
 }
 
+.why li {
+  margin: 0.6rem 0;
+}
+
+.why-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+}
+
+.why-actions a {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: var(--paper-dark);
+  border: 1px solid var(--rule);
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.why-strip {
+  padding: 1rem 0;
+}
+
+.why-strip p {
+  margin: 0;
+}
+
 .verify-results {
   list-style: none;
   padding: 0;
@@ -470,4 +507,127 @@ code {
 
 .verify-results .fail {
   color: var(--down);
+}
+
+.calibration-horizon {
+  margin-top: 1.5rem;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.calibration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.calibration-card {
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.calibration-card h4 {
+  margin: 0 0 0.4rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+
+.calibration-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.calibration-grid-line {
+  stroke: var(--rule);
+  stroke-width: 0.7;
+}
+
+.calibration-perfect {
+  stroke: var(--muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.calibration-dot {
+  fill: var(--coin);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+
+.calibration-tick,
+.calibration-axis-label {
+  fill: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 10px;
+}
+
+.calibration-card figcaption,
+.calibration-card summary {
+  color: var(--muted);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+}
+
+.calibration-card details {
+  margin-top: 0.4rem;
+}
+
+.calibration-card summary {
+  cursor: pointer;
+}
+
+.calibration-data {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.calibration-data th,
+.calibration-data td {
+  padding: 0.3rem 0.2rem;
+.analytics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.analytics button {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.analytics-consent {
+  position: fixed;
+  bottom: 1rem;
+  inset-inline: 1rem;
+  margin: auto;
+  z-index: 10;
+  max-width: 32rem;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 4px 20px #231c1433;
+}
+
+.analytics-consent p {
+  margin: 0 0 1rem;
+}
+
+.analytics-choices {
+  display: flex;
+  gap: 1rem;
 }

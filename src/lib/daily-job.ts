@@ -18,6 +18,17 @@ import { HORIZONS } from "./horizons.ts";
 import { isHouseAlgorithm } from "./house.ts";
 import { algorithmFor, probabilityUpFromChange } from "./predict.ts";
 import { scorePrediction } from "./score.ts";
+import { SettlementPriceError } from "./settlement-price.ts";
+import {
+  clearSettlementWait,
+  loadSettlementWaits,
+  recordSettlementWait,
+  saveSettlementWaits,
+  settlementRetryDue,
+  settlementWaitFor,
+  settlementWaitKey,
+  type SettlementWait,
+} from "./settlement-wait.ts";
 import { loadStore, saveStore, type StoredPrediction } from "./store.ts";
 
 export type DailyJobInput = {
@@ -35,6 +46,7 @@ export type DailyJobInput = {
 export type DailyJobResult = {
   settled: StoredPrediction[];
   created: StoredPrediction[];
+  waiting: SettlementWait[];
 };
 
 function liveSlot(row: StoredPrediction): string {
@@ -43,13 +55,35 @@ function liveSlot(row: StoredPrediction): string {
 
 export async function runDailyJob(input: DailyJobInput): Promise<DailyJobResult> {
   const store = await loadStore(input.dataDir);
+  const waits = await loadSettlementWaits(input.dataDir);
   const settled: StoredPrediction[] = [];
+  const priceCache = new Map<string, number>();
+  const priceAtCached = async (at: Date, callDate: string): Promise<number | null> => {
+    const wait = settlementWaitFor(waits, callDate, at);
+    if (wait && !settlementRetryDue(wait, input.now)) return null;
+    const key = settlementWaitKey(callDate, at);
+    const cached = priceCache.get(key);
+    if (cached != null) return cached;
+    try {
+      const price = await input.priceAt(at, callDate);
+      priceCache.set(key, price);
+      clearSettlementWait(waits, callDate, at);
+      return price;
+    } catch (error) {
+      if (error instanceof SettlementPriceError) {
+        recordSettlementWait(waits, callDate, at, error.quotes, error.missing, input.now);
+        return null;
+      }
+      throw error;
+    }
+  };
 
   for (const prediction of store.predictions) {
     if (prediction.source !== "live") continue;
     if (prediction.settledAt) continue;
     if (Date.parse(prediction.endsAt) > input.now.getTime()) continue;
-    const endPrice = await input.priceAt(new Date(prediction.endsAt), prediction.callDate);
+    const endPrice = await priceAtCached(new Date(prediction.endsAt), prediction.callDate);
+    if (endPrice == null) continue;
     const scored = scorePrediction({
       predicted: prediction.predicted,
       startPrice: prediction.startPrice,
@@ -73,66 +107,64 @@ export async function runDailyJob(input: DailyJobInput): Promise<DailyJobResult>
     const existing = new Set(
       store.predictions.filter((row) => row.source === "live" && row.callDate === window.id).map(liveSlot),
     );
-    const priceCache = new Map<string, number>();
-    const priceAtCached = async (at: Date) => {
-      const key = at.toISOString();
-      const cached = priceCache.get(key);
-      if (cached != null) return cached;
-      const price = await input.priceAt(at, window.id);
-      priceCache.set(key, price);
-      return price;
-    };
-    const startPrice = await priceAtCached(window.start);
-    const history: PriceSample[] = [...(input.history ?? [])];
-    history.push({ at: window.start.getTime(), price: startPrice });
-    for (const horizon of HORIZONS) {
-      const priorAt = nineAmDaysBefore(window.start, horizon.days);
-      const priorPrice = await priceAtCached(priorAt);
-      history.push({ at: priorAt.getTime(), price: priorPrice });
-    }
-
-    const snapshot = prepareInput({
-      asOf: window.start,
-      startPrice,
-      history,
-      options: input.options ?? null,
-    });
-    // Without the daily closes some models would only guess 50%. Leave them out; the scheduler retries.
-    const complete = hasDailyHistory(input.history ?? [], window.start);
-    const forecasts = runAlgorithms(snapshot).filter((row) => complete || NO_HISTORY_ENTRANT_IDS.includes(row.id));
-
-    for (const forecast of forecasts) {
+    const startPrice = await priceAtCached(window.start, window.id);
+    if (startPrice != null) {
+      const history: PriceSample[] = [...(input.history ?? [])];
+      history.push({ at: window.start.getTime(), price: startPrice });
+      const priorPrices = new Map<string, number>();
       for (const horizon of HORIZONS) {
-        const algorithm = storedAlgorithmId(forecast.id, horizon.id);
-        if (existing.has(`${window.id}:${horizon.id}:${algorithm}`)) continue;
-        const priorPrice = await priceAtCached(nineAmDaysBefore(window.start, horizon.days));
-        const change24hPct = percentChange(priorPrice, startPrice);
-        const houseProbabilityUp = probabilityUpFromChange(change24hPct);
-        const probabilityUp =
-          forecast.id === MOMENTUM_ID
-            ? houseProbabilityUp
-            : forecast.id === FADE_ID
-              ? 1 - houseProbabilityUp
-              : forecast.probabilities[horizon.id];
-        const predicted =
-          forecast.id === MOMENTUM_ID ? momentumCall(change24hPct) : callFromProbability(probabilityUp);
-        const horizonWindow = windowForHorizon(input.now, horizon.days);
-        const row: StoredPrediction = {
-          id: forecast.id === MOMENTUM_ID ? `${window.id}:${horizon.id}` : `${window.id}:${horizon.id}:${algorithm}`,
-          callDate: window.id,
-          horizon: horizon.id,
-          source: "live",
-          predicted,
-          probabilityUp,
-          algorithm: forecast.id === MOMENTUM_ID ? algorithmFor(horizon.id) : algorithm,
+        const priorAt = nineAmDaysBefore(window.start, horizon.days);
+        const priorPrice = await priceAtCached(priorAt, window.id);
+        if (priorPrice == null) break;
+        priorPrices.set(horizon.id, priorPrice);
+        history.push({ at: priorAt.getTime(), price: priorPrice });
+      }
+
+      if (priorPrices.size === HORIZONS.length) {
+        const snapshot = prepareInput({
+          asOf: window.start,
           startPrice,
-          startedAt: window.start.toISOString(),
-          endsAt: horizonWindow.end.toISOString(),
-          madeAt: input.now.toISOString(),
-          change24hPct,
-        };
-        store.predictions.push(row);
-        created.push(row);
+          history,
+          options: input.options ?? null,
+        });
+        // Without the daily closes some models would only guess 50%. Leave them out; the scheduler retries.
+        const complete = hasDailyHistory(input.history ?? [], window.start);
+        const forecasts = runAlgorithms(snapshot).filter((row) => complete || NO_HISTORY_ENTRANT_IDS.includes(row.id));
+
+        for (const forecast of forecasts) {
+          for (const horizon of HORIZONS) {
+            const algorithm = storedAlgorithmId(forecast.id, horizon.id);
+            if (existing.has(`${window.id}:${horizon.id}:${algorithm}`)) continue;
+            const priorPrice = priorPrices.get(horizon.id)!;
+            const change24hPct = percentChange(priorPrice, startPrice);
+            const houseProbabilityUp = probabilityUpFromChange(change24hPct);
+            const probabilityUp =
+              forecast.id === MOMENTUM_ID
+                ? houseProbabilityUp
+                : forecast.id === FADE_ID
+                  ? 1 - houseProbabilityUp
+                  : forecast.probabilities[horizon.id];
+            const predicted =
+              forecast.id === MOMENTUM_ID ? momentumCall(change24hPct) : callFromProbability(probabilityUp);
+            const horizonWindow = windowForHorizon(input.now, horizon.days);
+            const row: StoredPrediction = {
+              id: forecast.id === MOMENTUM_ID ? `${window.id}:${horizon.id}` : `${window.id}:${horizon.id}:${algorithm}`,
+              callDate: window.id,
+              horizon: horizon.id,
+              source: "live",
+              predicted,
+              probabilityUp,
+              algorithm: forecast.id === MOMENTUM_ID ? algorithmFor(horizon.id) : algorithm,
+              startPrice,
+              startedAt: window.start.toISOString(),
+              endsAt: horizonWindow.end.toISOString(),
+              madeAt: input.now.toISOString(),
+              change24hPct,
+            };
+            store.predictions.push(row);
+            created.push(row);
+          }
+        }
       }
     }
   }
@@ -144,6 +176,7 @@ export async function runDailyJob(input: DailyJobInput): Promise<DailyJobResult>
       rows: store.predictions.filter((row) => row.source === "live" && row.callDate === window.id),
     });
   }
+  await saveSettlementWaits(input.dataDir, waits);
   await saveStore(input.dataDir, store);
-  return { settled, created };
+  return { settled, created, waiting: Object.values(waits) };
 }
